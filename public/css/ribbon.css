@@ -1,0 +1,199 @@
+#gor-ribbon-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gor-overlay-bg);
+    z-index: 9999999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 1s ease-out, visibility 1s;
+    cursor: none; /* Hide default cursor */
+}
+
+#gor-ribbon-overlay.gor-cut {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gor-content {
+    text-align: center;
+    color: var(--gor-text-color);
+    margin-bottom: 2rem;
+    pointer-events: none;
+    z-index: 10;
+    font-family: 'Montserrat', sans-serif;
+    animation: fadeInDown 1.5s ease;
+}
+
+.gor-title {
+    font-size: 4rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 5px;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.gor-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    margin-top: 10px;
+}
+
+/* RIBBON SYSTEM */
+.gor-ribbon-container {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.gor-ribbon-left, .gor-ribbon-right {
+    height: 100%;
+    background: var(--gor-ribbon-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: absolute;
+    width: 50%;
+    top: 0;
+}
+
+.gor-ribbon-left {
+    left: 0;
+    border-right: 2px solid rgba(255,255,255,0.2);
+    transform-origin: left center;
+}
+
+.gor-ribbon-right {
+    right: 0;
+    border-left: 2px solid rgba(0,0,0,0.2);
+    transform-origin: right center;
+}
+
+/* THE CUT ANIMATION */
+.gor-cut .gor-ribbon-left {
+    transform: rotate(-10deg) translateX(-100%);
+}
+
+.gor-cut .gor-ribbon-right {
+    transform: rotate(10deg) translateX(100%);
+}
+
+/* LUXURY BOW */
+.gor-bow {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    z-index: 20;
+    transition: transform 0.8s, opacity 0.5s;
+    transform-origin: center;
+    cursor: pointer;
+}
+
+.gor-bow-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: var(--gor-bow-color);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 5;
+}
+
+.gor-bow-top-left, .gor-bow-top-right {
+    position: absolute;
+    width: 80px;
+    height: 60px;
+    border: 15px solid var(--gor-bow-color);
+    border-radius: 50px;
+    top: 50%;
+}
+
+.gor-bow-top-left {
+    left: 0;
+    transform: translateY(-50%) rotate(-35deg);
+}
+
+.gor-bow-top-right {
+    right: 0;
+    transform: translateY(-50%) rotate(35deg);
+}
+
+.gor-cut .gor-bow {
+    transform: scale(1.5) rotate(45deg);
+    opacity: 0;
+}
+
+/* SCISSORS CURSOR */
+.gor-scissors {
+    position: fixed;
+    font-size: 50px;
+    pointer-events: none;
+    z-index: 99999999;
+    transition: transform 0.1s;
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .gor-title { font-size: 2rem; }
+}
+
+/* FIREWORKS SPECIFIC */
+#gor-fireworks-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gor-btn {
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 20px;
+    z-index: 10;
+    font-family: inherit;
+    position: relative;
+    pointer-events: auto;
+}
+
+.gor-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.gor-type-fireworks .gor-content {
+    z-index: 10;
+}
+
+.gor-confetti-particle {
+    pointer-events: none;
+    will-change: transform;
+}
+
+
